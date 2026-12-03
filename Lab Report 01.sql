@@ -4,3 +4,137 @@ CREATE DATABASE Hospital_2024100000148;
 SHOW DATABASES;
 
 --A2. Create the Ward table with ward_id as PRIMARY KEY, ward_name as NOT NULL and a CHECK constraint so that budget is at least 200000. Show all tables.
+CREATE TABLE Ward (
+    ward_id INT PRIMARY KEY,
+    ward_name VARCHAR(50) NOT NULL,
+    block VARCHAR(50),
+    budget INT CHECK (budget >= 200000)
+);
+--A3. Create the Doctor table with doc_id as PRIMARY KEY, doc_name as NOT NULL and ward_id as a FOREIGN KEY referencing Ward(ward_id). Describe the table.
+CREATE TABLE Doctor (
+    doc_id INT PRIMARY KEY,
+    doc_name VARCHAR(50) NOT NULL,
+    fee INT,
+    ward_id INT,
+    FOREIGN KEY (ward_id) REFERENCES Ward(ward_id)
+);
+--A4. Insert all 6 rows into the Ward table using a single INSERT statement.
+INSERT INTO Ward (ward_id, ward_name, block, budget) VALUES
+(1, 'Cardiology', 'Block-A', 900000),
+(2, 'Neurology', 'Block-B', 750000),
+(3, 'Pediatrics', 'Block-A', 500000),
+(4, 'Orthopedics', 'Block-C', 348000),
+(5, 'Emergency', 'Block-B', NULL),
+(6, 'Dermatology', 'Block-C', 250000);
+
+SELECT * FROM Ward;
+--A5. Insert all 10 rows into the Doctor table using a single INSERT statement.
+INSERT INTO Doctor (doc_id, doc_name, fee, ward_id) VALUES
+(201, 'Ayesha', 1500, 1),
+(202, 'Tanvir', 1200, 2),
+(203, 'Sadia', 800, 3),
+(204, 'Imran', 2000, 1),
+(205, 'Nusrat', NULL, 5),
+(206, 'Shafin', 1000, 3),
+(207, 'Mitu', 1800, 2),
+(208, 'Rakib', 600, 6),
+(209, 'Farhan', 1400, 4),
+(210, 'Arian', 1480, 4);
+
+SELECT * FROM Doctor;
+--A6. Insert (7, 'Radiology', 'Block-D', 150000) into the Ward table and show the result.
+INSERT INTO Ward (ward_id, ward_name, block, budget) VALUES
+(7, 'Radiology', 'Block-D', 150000) ;
+
+SELECT * FROM Ward;
+--A7. Update the fee of Tanvir to 1200 + (8 × 100).
+UPDATE Doctor
+SET fee = 1200 + (8 * 100)
+WHERE doc_name = 'Tanvir';
+
+SELECT * FROM Doctor;
+--A8. Increase the budget of Pediatrics by 48 × 1000.
+UPDATE Ward
+SET budget = budget + (48 * 1000)
+WHERE ward_name = 'Pediatrics';
+
+SELECT * FROM Ward;
+
+--A9. The Dermatology ward is being closed.
+--(a) Delete ward 6 from the Ward table directly and show the result.
+DELETE FROM Ward
+WHERE ward_id = 6;
+
+SELECT * FROM Ward;
+--(b) Delete all doctors whose fee is less than 700.
+DELETE FROM Doctor
+WHERE fee < 700;
+
+SELECT * FROM Doctor;
+--(c) Delete all wards whose budget is less than 260000 and show the Ward table.
+DELETE FROM Ward
+WHERE budget < 260000;
+
+SELECT * FROM Ward;
+--A10. Add a column head_doctor VARCHAR(50) to the Ward table and set Arian as the head doctor of ward 4.
+ALTER TABLE Ward ADD (head_doctor VARCHAR(50)); 
+UPDATE Ward
+SET head_doctor = 'Arian'
+WHERE ward_id = 4;
+
+SELECT * FROM Ward;
+
+--A11. Modify the block column of the Ward table to VARCHAR(100).
+ALTER TABLE Ward MODIFY block VARCHAR(100);
+SELECT * FROM Ward;
+SHOW CREATE TABLE WARD;
+
+--A12. Add a constraint named chk_fee_max on the Doctor table so that fee is at most 5000. Check it by inserting (211, 'Zubair', 6000, 1).
+ALTER TABLE Doctor ADD CONSTRAINT chk_fee_max CHECK (fee <= 5000);
+
+INSERT INTO Doctor
+VALUES (211, 'Zubair', 6000, 1);
+
+--A13. Drop the constraint chk_fee_max and insert (211, 'Zubair', 6000, 1) again.
+ALTER TABLE Doctor DROP CONSTRAINT chk_fee_max;
+INSERT INTO Doctor (doc_id, doc_name, fee, ward_id) VALUES 
+(211, 'Zubair', 6000, 1);
+
+SELECT * FROM Doctor;
+--A14. Drop the head_doctor column from the Ward table.
+ALTER TABLE Ward DROP COLUMN head_doctor;
+SELECT * FROM Ward;
+
+--Part B: Basic SQL Queries with Operators
+--B1. Show all columns from the Doctor table.
+SELECT * FROM Doctor;
+
+--B2. Find doctors with a fee greater than 1200 + (D × 50).
+B3. Find doctors with a fee less than 1500.
+B4. Find doctors with a fee less than or equal to 1000.
+B5. Find the doctor whose name is N.
+B6. Find doctors whose names start with L or 'S'.
+B7. Find doctors whose names contain S2.
+B8. Find wards with a budget greater than or equal to 500000.
+
+B9. Show all wards in 'Block-A' sorted by budget in descending order.
+B10. Sort all doctors by name in ascending order.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
