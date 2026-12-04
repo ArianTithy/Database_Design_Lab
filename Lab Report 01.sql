@@ -110,11 +110,27 @@ SELECT * FROM Ward;
 SELECT * FROM Doctor;
 
 --B2. Find doctors with a fee greater than 1200 + (D × 50).
-B3. Find doctors with a fee less than 1500.
-B4. Find doctors with a fee less than or equal to 1000.
-B5. Find the doctor whose name is N.
-B6. Find doctors whose names start with L or 'S'.
-B7. Find doctors whose names contain S2.
+SELECT * FROM Doctor
+WHERE fee > (1200 + (8 * 50));
+
+--B3. Find doctors with a fee less than 1500.
+SELECT * FROM Doctor
+WHERE fee < 1500;
+
+--B4. Find doctors with a fee less than or equal to 1000.
+SELECT * FROM Doctor
+WHERE fee <= 1000;
+--B5. Find the doctor whose name is Arian.
+SELECT * FROM Doctor
+WHERE doc_name = 'Arian';
+
+--B6. Find doctors whose names start with A or 'S'.
+SELECT * FROM Doctor
+WHERE doc_name LIKE 'A%' OR doc_name LIKE 'S%';
+
+--B7. Find doctors whose names contain r.
+SELECT * FROM Doctor
+WHERE doc_name LIKE '%r%';
 B8. Find wards with a budget greater than or equal to 500000.
 
 B9. Show all wards in 'Block-A' sorted by budget in descending order.
