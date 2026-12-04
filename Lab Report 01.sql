@@ -182,8 +182,14 @@ SELECT * FROM Ward
 WHERE budget NOT BETWEEN 400000 AND 800000;
 
 --Part D: Aggregate Functions and Subqueries
-D1. Calculate the average fee of all doctors.
-D2. Find the total budget of all wards.
+--D1. Calculate the average fee of all doctors.
+SELECT AVG(fee) AS average_fee
+FROM Doctor;
+
+--D2. Find the total budget of all wards.
+SELECT SUM(budget) AS total_budget
+FROM Ward;
+
 D3. Find the lowest and highest fees in one query.
 D4. Show COUNT(doc_id) and COUNT(fee) from the Doctor table in one query.
 D5. Show the number of doctors and the average fee of each ward.
