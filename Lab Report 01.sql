@@ -163,11 +163,39 @@ WHERE fee IS NOT NULL
 ORDER BY fee DESC
 LIMIT 4;
 
+--C5. Show the 2 doctors with the lowest fee (exclude NULL fees).
+SELECT * FROM Doctor
+WHERE fee IS NOT NULL
+ORDER BY fee ASC
+LIMIT 2;
 
-C5. Show the 2 doctors with the lowest fee (exclude NULL fees).
-C6. Find doctors with a fee not between 800 and 1500.
-C7. Find doctors with ward_id not in (2, W). If W = 2, use (2, 3).
-C8. Find wards with a budget not between 400000 and 800000.
+--C6. Find doctors with a fee not between 800 and 1500.
+SELECT * FROM Doctor
+WHERE fee NOT BETWEEN 800 AND 1500;
+
+--C7. Find doctors with ward_id not in (2, 4)
+SELECT * FROM Doctor
+WHERE ward_id NOT IN (2, 4);
+
+--C8. Find wards with a budget not between 400000 and 800000.
+SELECT * FROM Ward
+WHERE budget NOT BETWEEN 400000 AND 800000;
+
+--Part D: Aggregate Functions and Subqueries
+D1. Calculate the average fee of all doctors.
+D2. Find the total budget of all wards.
+D3. Find the lowest and highest fees in one query.
+D4. Show COUNT(doc_id) and COUNT(fee) from the Doctor table in one query.
+D5. Show the number of doctors and the average fee of each ward.
+D6. Find the minimum fee of each ward and display only those wards whose minimum fee is at least
+500 + (D × 50).
+D7. Find the wards that have 2 or more doctors.
+D8. Find doctors who earn more than the average fee.
+D9. Find the names of wards where the maximum fee is above 1500.
+D10. Find doctors with a fee greater than ANY fee in ward 2.
+D11. Find doctors with a fee greater than ALL fees in ward W. If W = 5, use ward 1.
+D12. Show the ward_id and average fee of wards whose average fee is higher than the overall average
+fee, sorted in descending order, top 2 only.
 
 
 
