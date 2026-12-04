@@ -141,6 +141,21 @@ WHERE block = 'Block-A'
 ORDER BY budget DESC;
 
 --B10. Sort all doctors by name in ascending order.
+SELECT * FROM Doctor
+ORDER BY doc_name ASC;
+
+--Part C: Advanced Filtering and Limits
+--C1. Find wards with a budget between 300000 and 500000 + (48 × 5000).
+SELECT * FROM Ward
+WHERE budget BETWEEN 300000 AND (500000 + (48 * 5000));
+
+C2. Find doctors with ward_id in (1, W).
+C3. Find doctors with a NULL fee.
+C4. Show the top K doctors by fee (exclude NULL fees).
+C5. Show the 2 doctors with the lowest fee (exclude NULL fees).
+C6. Find doctors with a fee not between 800 and 1500.
+C7. Find doctors with ward_id not in (2, W). If W = 2, use (2, 3).
+C8. Find wards with a budget not between 400000 and 800000.
 
 
 
