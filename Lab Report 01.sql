@@ -131,10 +131,16 @@ WHERE doc_name LIKE 'A%' OR doc_name LIKE 'S%';
 --B7. Find doctors whose names contain r.
 SELECT * FROM Doctor
 WHERE doc_name LIKE '%r%';
-B8. Find wards with a budget greater than or equal to 500000.
+--B8. Find wards with a budget greater than or equal to 500000.
+SELECT * FROM Ward
+WHERE budget >= 500000;
 
-B9. Show all wards in 'Block-A' sorted by budget in descending order.
-B10. Sort all doctors by name in ascending order.
+--B9. Show all wards in 'Block-A' sorted by budget in descending order.
+SELECT * FROM Ward
+WHERE block = 'Block-A'
+ORDER BY budget DESC;
+
+--B10. Sort all doctors by name in ascending order.
 
 
 
