@@ -149,9 +149,21 @@ ORDER BY doc_name ASC;
 SELECT * FROM Ward
 WHERE budget BETWEEN 300000 AND (500000 + (48 * 5000));
 
-C2. Find doctors with ward_id in (1, W).
-C3. Find doctors with a NULL fee.
-C4. Show the top K doctors by fee (exclude NULL fees).
+--C2. Find doctors with ward_id in (1, 4).
+SELECT * FROM Doctor
+WHERE ward_id IN (1, 4);
+
+--C3. Find doctors with a NULL fee.
+SELECT * FROM Doctor
+WHERE fee IS NULL;
+
+--C4. Show the top 4 doctors by fee (exclude NULL fees).
+SELECT * FROM Doctor
+WHERE fee IS NOT NULL
+ORDER BY fee DESC
+LIMIT 4;
+
+
 C5. Show the 2 doctors with the lowest fee (exclude NULL fees).
 C6. Find doctors with a fee not between 800 and 1500.
 C7. Find doctors with ward_id not in (2, W). If W = 2, use (2, 3).
