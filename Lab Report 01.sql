@@ -243,16 +243,24 @@ HAVING MAX(d.fee) > 1500;
 
 --D10. Find doctors with a fee greater than ANY fee in ward 2.
 SELECT * FROM Doctor
-WHERE fee > ANY (
-    SELECT fee
+WHERE fee > ANY ( SELECT fee FROM Doctor WHERE ward_id = 2 );
+
+--D11. Find doctors with a fee greater than ALL fees in ward 4. 
+SELECT * FROM Doctor
+WHERE fee > ALL ( SELECT fee FROM Doctor WHERE ward_id = 4 );
+
+--D12. Show the ward_id and average fee of wards whose average fee is higher than the overall average fee, sorted in descending order, top 2 only.
+SELECT
+    ward_id,
+    AVG(fee) AS average_fee
+FROM Doctor
+GROUP BY ward_id
+HAVING AVG(fee) > (
+    SELECT AVG(fee)
     FROM Doctor
-    WHERE ward_id = 2
-);
-
-D11. Find doctors with a fee greater than ALL fees in ward W. If W = 5, use ward 1.
-D12. Show the ward_id and average fee of wards whose average fee is higher than the overall average
-fee, sorted in descending order, top 2 only.
-
+)
+ORDER BY average_fee DESC
+LIMIT 2;
 
 
 
