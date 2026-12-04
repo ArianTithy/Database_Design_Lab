@@ -190,15 +190,58 @@ FROM Doctor;
 SELECT SUM(budget) AS total_budget
 FROM Ward;
 
-D3. Find the lowest and highest fees in one query.
-D4. Show COUNT(doc_id) and COUNT(fee) from the Doctor table in one query.
-D5. Show the number of doctors and the average fee of each ward.
-D6. Find the minimum fee of each ward and display only those wards whose minimum fee is at least
-500 + (D × 50).
-D7. Find the wards that have 2 or more doctors.
-D8. Find doctors who earn more than the average fee.
-D9. Find the names of wards where the maximum fee is above 1500.
-D10. Find doctors with a fee greater than ANY fee in ward 2.
+--D3. Find the lowest and highest fees in one query.
+SELECT
+    MIN(fee) AS lowest_fee,
+    MAX(fee) AS highest_fee
+FROM Doctor;
+    
+--D4. Show COUNT(doc_id) and COUNT(fee) from the Doctor table in one query.
+SELECT
+    COUNT(doc_id) AS total_doctors,
+    COUNT(fee) AS doctors_with_fee
+FROM Doctor;
+
+--D5. Show the number of doctors and the average fee of each ward.
+SELECT
+    ward_id,
+    COUNT(doc_id) AS total_doctors,
+    AVG(fee) AS average_fee
+FROM Doctor
+GROUP BY ward_id;
+
+--D6. Find the minimum fee of each ward and display only those wards whose minimum fee is at least 500 + (8 × 50).
+SELECT
+    ward_id,
+    MIN(fee) AS minimum_fee
+FROM Doctor
+GROUP BY ward_id
+HAVING MIN(fee) >= (500 + (8 * 50));
+
+--D7. Find the wards that have 2 or more doctors.
+SELECT
+    ward_id,
+    COUNT(doc_id) AS total_doctors
+FROM Doctor
+GROUP BY ward_id
+HAVING COUNT(doc_id) >= 2;
+
+--D8. Find doctors who earn more than the average fee.
+SELECT * FROM Doctor
+WHERE fee > (
+    SELECT AVG(fee)
+    FROM Doctor
+);
+
+--D9. Find the names of wards where the maximum fee is above 1500.
+SELECT w.ward_name
+FROM Ward w
+JOIN Doctor d
+ON w.ward_id = d.ward_id
+GROUP BY w.ward_id, w.ward_name
+HAVING MAX(d.fee) > 1500;
+
+--D10. Find doctors with a fee greater than ANY fee in ward 2.
 D11. Find doctors with a fee greater than ALL fees in ward W. If W = 5, use ward 1.
 D12. Show the ward_id and average fee of wards whose average fee is higher than the overall average
 fee, sorted in descending order, top 2 only.
